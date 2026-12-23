@@ -4,11 +4,12 @@
   publish = "dist"
 
 [build.environment]
-  NODE_VERSION = "22"
+  NODE_VERSION = "20.19.0"
   NPM_FLAGS = "--include=optional"
 
 [functions]
   directory = "netlify/functions"
+  node_bundler = "esbuild"
 
 [[headers]]
   for = "/sitemap.xml"
@@ -20,6 +21,16 @@
   for = "/robots.txt"
   [headers.values]
     Content-Type = "text/plain"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "no-cache"
 
 [[redirects]]
   from = "/api/*"
